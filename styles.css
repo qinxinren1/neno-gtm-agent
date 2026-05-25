@@ -1,0 +1,168 @@
+/* ============================================================================
+   Atlas Ops — custom styles
+   Tailwind utility classes do the heavy lifting; this file holds:
+   - design tokens (CSS variables)
+   - hand-written component classes for things awkward in pure Tailwind
+   - animations
+   ============================================================================ */
+
+:root {
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #64748b;
+  --color-text-muted: #94a3b8;
+
+  --color-accent: #6366f1;
+  --color-accent-bg: #eef2ff;
+  --color-accent-border: #c7d2fe;
+  --color-accent-text: #4338ca;
+
+  --color-success: #10b981;
+  --color-warn: #f59e0b;
+  --color-danger: #f43f5e;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+/* ─── Scrollbar ─── */
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 3px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+/* ─── AI card backdrop ─── */
+.ai-card {
+  background: linear-gradient(135deg, rgba(238, 242, 255, 0.5) 0%, rgba(255, 255, 255, 1) 100%);
+}
+
+/* ─── Live data indicator (pulsing green dot) ─── */
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-success);
+  position: relative;
+}
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: var(--color-success);
+  opacity: 0.4;
+  animation: livepulse 1.6s ease-in-out infinite;
+}
+@keyframes livepulse {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.6); opacity: 0; }
+}
+
+/* ─── Loading spinner ─── */
+.loading-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-border-strong);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Row leave animation (after accept/reject) ─── */
+@keyframes rowLeave {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    border-width: 0;
+  }
+}
+.animate-leave {
+  animation: rowLeave 0.4s ease forwards;
+  overflow: hidden;
+}
+
+/* ─── Row pulse flashes ─── */
+@keyframes pulseGreen {
+  0%, 100% { background-color: transparent; }
+  40% { background-color: rgb(209 250 229); }
+}
+.pulse-green { animation: pulseGreen 0.7s ease; }
+
+@keyframes pulseRose {
+  0%, 100% { background-color: transparent; }
+  40% { background-color: rgb(255 228 230); }
+}
+.pulse-rose { animation: pulseRose 0.7s ease; }
+
+@keyframes pulseIndigo {
+  0%, 100% { background-color: transparent; }
+  40% { background-color: rgb(224 231 255); }
+}
+.pulse-indigo { animation: pulseIndigo 0.7s ease; }
+
+/* ─── Toast animations ─── */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toastOut {
+  to { opacity: 0; transform: translateY(8px) scale(0.96); }
+}
+.toast-in  { animation: toastIn 0.25s ease forwards; }
+.toast-out { animation: toastOut 0.3s ease forwards; }
+
+/* ─── Modal animations ─── */
+@keyframes modalIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modalContentIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-overlay { animation: modalIn 0.18s ease forwards; }
+.modal-content { animation: modalContentIn 0.22s ease forwards; }
+
+/* ─── Popover animation ─── */
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.pop-in {
+  animation: popIn 0.15s ease forwards;
+  transform-origin: top right;
+}
+
+/* ─── Inputs ─── */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+/* ─── Button transitions ─── */
+button {
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}

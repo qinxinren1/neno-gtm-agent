@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas Ops · Project Atlas Demo</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind (utility classes) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+
+  <header id="topBar"></header>
+  <div id="appBody"></div>
+
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="modalContainer"></div>
+  <div id="popoverContainer"></div>
+  <div id="loadingOverlay" class="hidden fixed inset-0 bg-slate-900/20 z-30 flex items-center justify-center pointer-events-none">
+    <div class="bg-white border border-slate-200 rounded-lg shadow-lg px-4 py-3 flex items-center gap-3">
+      <div class="loading-spinner"></div>
+      <span id="loadingLabel" class="text-sm text-slate-700">Loading…</span>
+    </div>
+  </div>
+
+  <!-- Scripts (load order matters — dependency-first) -->
+  <script src="js/helpers.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/stages.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
