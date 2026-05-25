@@ -361,29 +361,22 @@
       const stage = STAGES[stageId - 1];
       const events = (c.events && c.events[stageId]) || [];
       ui.openModal(`
-        <div class="modal-content bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[80vh] overflow-hidden flex flex-col" onclick="event.stopPropagation()">
-          <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="modal-content bg-white rounded-xl shadow-2xl w-full max-w-xl max-h-[70vh] overflow-hidden flex flex-col" onclick="event.stopPropagation()">
+          <div class="px-5 py-3 border-b border-slate-100 flex items-center justify-between">
             <div>
-              <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Event log · stage ${stageId}</div>
-              <h3 class="text-base font-bold text-slate-900 mt-0.5">${escapeHtml(stage.full)} · ${escapeHtml(c.name)}</h3>
+              <div class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Stage ${stageId} · ${escapeHtml(stage.full)}</div>
+              <h3 class="text-sm font-semibold text-slate-700 mt-0.5">${escapeHtml(c.name)}</h3>
             </div>
             <button onclick="ui.closeModal()" class="w-7 h-7 rounded-md hover:bg-slate-100 flex items-center justify-center text-slate-500">✕</button>
           </div>
-          <div class="px-6 py-4 overflow-y-auto scrollbar-thin flex-1">
-            <div class="text-xs text-slate-500 mb-3">All page state derives from these append-only events. Query: <code class="font-mono px-1.5 py-0.5 bg-slate-100 rounded text-[11px]">SELECT * FROM events.workflow_event WHERE customer_id = '${state.selectedId}' AND stage = ${stageId} ORDER BY occurred_at DESC</code></div>
+          <div class="px-5 py-3 overflow-y-auto scrollbar-thin flex-1">
             ${events.length ? `
-              <div class="space-y-1.5 font-mono text-[12px]">
-                ${events.map((e, i) => `
-                  <div class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-md flex items-start gap-2">
-                    <span class="text-slate-400">${String(i+1).padStart(2, '0')}</span>
-                    <span class="text-slate-800">${escapeHtml(e)}</span>
-                  </div>`).join('')}
+              <div class="space-y-1 font-mono text-[12px]">
+                ${events.map(e => `
+                  <div class="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded text-slate-800">${escapeHtml(e)}</div>
+                `).join('')}
               </div>
-            ` : `<div class="py-8 text-center text-sm text-slate-400">No events recorded for this stage yet.<br><span class="text-xs">(stage not yet reached for this customer)</span></div>`}
-          </div>
-          <div class="px-6 py-3 border-t border-slate-100 bg-slate-50 text-[11px] text-slate-500 flex items-center justify-between">
-            <span>Event-sourced model · §6.3 of proposal</span>
-            <span>7-year audit retention · S3 object lock</span>
+            ` : `<div class="py-8 text-center text-sm text-slate-400">No events at this stage yet</div>`}
           </div>
         </div>
       `);
@@ -501,7 +494,7 @@
               `;
             }).join('')}
             <div class="border-t border-slate-100 pt-3 mt-3 text-[11px] text-slate-500">
-              Score is recomputed nightly · §9 of proposal · workflow timeliness weighted heaviest because it's the most controllable lever
+              Recomputed nightly · workflow timeliness weighted heaviest because it's the most controllable lever
             </div>
           </div>
         </div>

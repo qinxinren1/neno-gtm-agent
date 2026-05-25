@@ -53,7 +53,6 @@
             ${this._activityAndAdvance(c)}
             <div class="text-[11px] text-slate-400 text-center pt-2 pb-6">
               All state derives from <code class="font-mono bg-slate-100 px-1 py-0.5 rounded text-slate-600">events.workflow_event</code>
-              · proposal §6.3
             </div>
           </div>
         </main>
@@ -256,7 +255,7 @@
           severity: c.risk === 'red' ? 'critical' : 'warn',
           headline: `${missing} of ${total} documents outstanding`,
           sub: `${escapeHtml(c.slaNote)}. Comms Agent has chased — Lieke may need to step in.`,
-          kpi: { label: `Doc receipt within 7d: ${rate}% · target ≥ 85% (§3)`, met: rate >= 85 },
+          kpi: { label: `Doc receipt within 7d: ${rate}% · target ≥ 85%`, met: rate >= 85 },
           actions: [
             { label: '✉ Send batch reminders', onClick: 'app.sendAllReminders()', primary: true },
             { label: '📞 Call script', onClick: "ui.toast('Call script drafted', 'info', 'Comms Agent · 3-min talking points · references existing event log')" },
@@ -275,7 +274,7 @@
           severity: flagged ? 'warn' : 'info',
           headline: `${pending} transactions awaiting your review`,
           sub: `Categorization Agent auto-applied ${auto}/${total}${flagged ? ` · ${flagged} anomaly forced L2` : ''}. Work the queue below.`,
-          kpi: { label: `Auto-suggest acceptance: ${autoRate}% · target ≥ 75% at ≥90% conf (§3)`, met: autoRate >= 75 },
+          kpi: { label: `Auto-suggest acceptance: ${autoRate}% · target ≥ 75% at ≥90% conf`, met: autoRate >= 75 },
           actions: [],
         };
       }
@@ -288,7 +287,7 @@
           severity: r.exceptions.length ? 'warn' : 'success',
           headline: r.exceptions.length ? `${r.exceptions.length} reconciliation exceptions` : 'All reconciled · ready to advance',
           sub: `${r.matched} of ${r.total} entries auto-matched · Categorization Agent suggests resolution for each below.`,
-          kpi: { label: `Swan↔Exact auto-match: ${rate}% · target ≥ 90% (§3)`, met: rate >= 90 },
+          kpi: { label: `Swan↔Exact auto-match: ${rate}% · target ≥ 90%`, met: rate >= 90 },
           actions: [],
         };
       }
@@ -302,7 +301,7 @@
           sub: review
             ? `Close Agent auto-passed ${c.closeChecklist.items.length - review}/${c.closeChecklist.items.length}. Resolve the exception below to unblock.`
             : `All ${c.closeChecklist.items.length} checks passed. One click finalizes the period.`,
-          kpi: { label: 'Period-end → close-complete: 5d · target ≤ 5d (§3)', met: true },
+          kpi: { label: 'Period-end → close-complete: 5d · target ≤ 5d', met: true },
           actions: review ? [] : [{ label: `✓ Finalize ${c.closeChecklist.period}`, onClick: 'app.finalizePeriod()', primary: true }],
         };
       }
@@ -314,7 +313,7 @@
           severity: exc ? 'critical' : 'warn',
           headline: exc ? `VAT blocked by ${exc} exception${exc > 1 ? 's' : ''}` : 'Q1 VAT ready for your sign-off',
           sub: `VAT Agent drafted Q1 BTW return — net due ${fmtEur(c.vatReturn.netDue)}. ${c.vatReturn.trustLadder.split('·')[0].trim()}.`,
-          kpi: { label: 'Senior review time: ≤ 15 min (§3)', met: true },
+          kpi: { label: 'Senior review time: ≤ 15 min', met: true },
           actions: exc ? [] : [{ label: 'Approve & Submit to Digipoort', onClick: 'app.approveVAT()', primary: true }],
         };
       }
@@ -325,7 +324,7 @@
           severity: 'success',
           headline: 'All clear · expansion signals detected',
           sub: `Customer notified. ${(c.expansionSignals || []).length} signal${(c.expansionSignals || []).length !== 1 ? 's' : ''} surfaced for CS handoff.`,
-          kpi: { label: 'On-time filing rate: 100% (§3)', met: true },
+          kpi: { label: 'On-time filing rate: 100%', met: true },
           actions: [],
         };
       }
@@ -588,7 +587,7 @@
           <div class="flex items-center justify-between mb-5">
             <div>
               <h1 class="text-2xl font-bold text-slate-900">Agents · Trust Ladder</h1>
-              <p class="text-sm text-slate-500 mt-1">All AI activity · acceptance & cost · L2/L3/L4 progression · proposal §7</p>
+              <p class="text-sm text-slate-500 mt-1">All AI activity · acceptance & cost · L2/L3/L4 progression</p>
             </div>
             <div class="flex gap-3 text-[11px] text-slate-500">
               <span>Today's cost: <span class="font-mono font-semibold text-slate-900">${fmtEur(totalCost)}</span></span>
